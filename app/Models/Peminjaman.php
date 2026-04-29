@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Peminjaman extends Model
+{
+    protected $table = 'peminjamans';
+
+    protected $fillable = [
+        'user_id',
+        'alat_id',
+        'jumlah',
+        'tanggal_pinjam',
+        'tanggal_kembali',
+        'tgl_dikkembalikan',
+        'status'
+    ];
+
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function alat()
+    {
+        return $this->belongsTo(Alat::class);
+    }
+}
